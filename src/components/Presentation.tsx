@@ -182,7 +182,7 @@ const Presentation = () => {
               {[
                 ["atual", "TRE-CE"],
                 ["foco", "Back-end · DevOps"],
-                ["stack", "Java · Node · React"],
+                ["stack", "Java · Node · React · Docker"],
               ].map(([key, value]) => (
                 <div key={key} className="flex items-center justify-between py-2.5">
                   <dt className="text-subtle">{key}</dt>
