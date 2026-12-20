@@ -1,14 +1,11 @@
+import type { ReactNode } from "react";
 
-type TagProps = {
-  img: string;
-  text: string;
-};
-const Tag = ({ img, text }: TagProps) => {
+/** Etiqueta discreta para tecnologias. */
+const Tag = ({ children }: { children: ReactNode }) => {
   return (
-    <div className="md:w-32 flex gap-2 bg-gray-300 p-2 rounded-4xl border border-transparent transition ease-linear hover:border hover:border-blue hover:scale-105">
-      <img src={img} alt={`Imagem de ${img}`} className="w-6 h-6 rounded-3xl"/>
-      <span>{text}</span>
-    </div>
+    <span className="inline-flex items-center rounded-full border border-line bg-ink/60 px-3 py-1 font-mono text-[11px] text-muted transition-colors duration-300 hover:border-line-strong hover:text-fg">
+      {children}
+    </span>
   );
 };
 

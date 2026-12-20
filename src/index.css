@@ -1,41 +1,170 @@
 @import "tailwindcss";
 
 @theme {
-  --color-red: #e3646e;
-  --color-purple: #bb72e9;
-  --color-blue: #3996db;
-  --color-green: #82bc4f;
-  --color-yellow: #eabd5f;
+  /* Paleta sóbria: neutros quentes + um único acento */
+  --color-ink: #0a0a0b;
+  --color-surface: #111113;
+  --color-elevated: #17171a;
+  --color-line: #232327;
+  --color-line-strong: #34343a;
 
-  --color-gray-100: #0d0e11;
-  --color-gray-200: #16181d;
-  --color-gray-300: #292c34;
-  --color-gray-400: #878ea1;
-  --color-gray-500: #c0c4ce;
-  --color-gray-600: #e2e4e9;
+  --color-fg: #ededeb;
+  --color-muted: #a1a1a6;
+  --color-subtle: #6e6e75;
+
+  --color-accent: #8fd3b6;
+  --color-accent-strong: #b5e8d1;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+  --animate-fade: fade 1.2s var(--ease-out-expo) both;
+  --animate-pulse-dot: pulse-dot 2.4s ease-out infinite;
+  --animate-scroll-hint: scroll-hint 2.2s var(--ease-out-expo) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(110%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes scroll-hint {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(220%);
+    }
+  }
 }
+
+html {
+  background-color: var(--color-ink);
+  color-scheme: dark;
+}
+
 body {
-  font-family: "Inconsolata", monospace;
+  font-family: var(--font-sans);
+  background-color: var(--color-ink);
+  color: var(--color-fg);
   overflow-x: hidden;
-  background-color: var(--color-gray-200);
-
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
-.presentation {
-  background-image: url("./assets/Background_Intro.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 
+::selection {
+  background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+  color: var(--color-fg);
 }
-.container{
-  max-width: 1280px;
-  margin: 0 auto;
-  width: 100%;
 
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-.contact{
-  background-image: url("./assets/Background_Contacts.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 9999px;
+  border: 3px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-subtle);
+}
+
+/* Textura de ruído muito sutil sobre a página */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Grade de fundo do hero, desvanecendo nas bordas */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 30%, transparent 75%);
+}
+
+/* Bordas desvanecidas do marquee */
+.fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

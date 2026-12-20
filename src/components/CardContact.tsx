@@ -1,22 +1,39 @@
-import arrow from "../assets/colored_icons/ArrowUpRight.svg";
+import type { ReactNode } from "react";
+import { ArrowUpRightIcon } from "./Icons";
 
-type CardContact = {
-  img: string;
-  text: string;
+type CardContactProps = {
+  icon: ReactNode;
+  title: string;
+  subtitle: string;
   link: string;
+  isExternal?: boolean;
 };
-const CardContact = ({ img, text, link }: CardContact) => {
+
+/** Linha de contato: desliza levemente e realça a seta no hover. */
+const CardContact = ({ icon, title, subtitle, link, isExternal = true }: CardContactProps) => {
   return (
     <a
-      target="_blank"
       href={link}
-      className="p-5 flex bg-gray-300 w-[200px] md:w-[400px] border-2 border-transparent hover:border-blue transition ease-linear cursor-pointer rounded-md"
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="group relative flex items-center justify-between gap-4 overflow-hidden border-b border-line py-5 sm:py-6"
     >
-      <div className="flex items-center gap-3 flex-1">
-        <img src={img} />
-        <span>{text}</span>
-      </div>
-      <img src={arrow} />
+      <span
+        className="absolute inset-0 origin-bottom scale-y-0 bg-surface transition-transform duration-500 ease-out-expo group-hover:scale-y-100"
+        aria-hidden="true"
+      />
+      <span className="relative flex min-w-0 items-center gap-5 transition-transform duration-500 ease-out-expo group-hover:translate-x-3">
+        <span className="text-subtle transition-colors duration-500 group-hover:text-accent">
+          {icon}
+        </span>
+        <span className="text-xl font-medium tracking-tight text-fg sm:text-2xl">{title}</span>
+      </span>
+      <span className="relative flex min-w-0 items-center gap-4 transition-transform duration-500 ease-out-expo group-hover:-translate-x-3">
+        <span className="hidden truncate font-mono text-xs text-subtle transition-colors duration-500 group-hover:text-muted sm:block">
+          {subtitle}
+        </span>
+        <ArrowUpRightIcon className="h-5 w-5 shrink-0 text-muted transition-all duration-500 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
+      </span>
     </a>
   );
 };

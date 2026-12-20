@@ -1,56 +1,48 @@
+import { personalProjects, profile } from "../data/portfolio";
 import Card from "./Card";
-import refound from "../assets/projects/refound.png";
-import advinhe from "../assets/projects/adinha.png";
-import planer from "../assets/projects/plan.er.jpg";
-import fintech from "../assets/projects/fintech.png";
-import todo from "../assets/projects/todo.jpg";
-import purpleCalculator from "../assets/projects/purplecalculator.png";
+import { ArrowUpRightIcon } from "./Icons";
+import Reveal from "./Reveal";
+import SectionHeader from "./SectionHeader";
+
 const Projects = () => {
   return (
-    <div className="container flex flex-col justify-center items-center py-20 px-10">
-      <header>
-        <h3 className="text-red text-center mb-2 text-xl">Meu trabalho</h3>
-        <p className="text-2xl text-center ">Veja os projetos em destaque</p>
-      </header>
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7">
-        <Card
-          img={refound}
-          title="Refound"
-          description="Sistema de solicitação e gerenciamento de reembolsos"
-          project_link="https://github.com/IsaaczZj/Refound"
+    <section id="projetos" className="relative border-t border-line py-28 sm:py-36">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeader
+          index="03"
+          label="Projetos"
+          title={
+            <>
+              Projetos pessoais,{" "}
+              <em className="font-serif font-normal text-muted">feitos para aprender construindo.</em>
+            </>
+          }
+          description="Aplicações full stack e front-end desenvolvidas para explorar arquitetura, usabilidade e novas tecnologias."
         />
-        <Card
-          img={planer}
-          title="Plan.er"
-          description="Sistema full-stack para organizar viagens com envio de emails"
-          project_link="https://github.com/IsaaczZj/trip-planner-front-end"
-        />
-        <Card
-          img={todo}
-          title="My Tasks"
-          description="Um sistema full-stack de gerenciamento de tarefas"
-          project_link="https://github.com/IsaaczZj/full-stack-todo"
-        />
-        <Card
-          img={fintech}
-          title="Fintech"
-          description="Um sistema de dashboard financeiro (Fintech)"
-          project_link="https://fintech-liard-two.vercel.app"
-        />
-        <Card
-          img={advinhe}
-          title="Advinhe"
-          description="Um jogo divertido de adivinhação de palavras"
-          project_link="https://adivinha-o-gamma.vercel.app"
-        />
-        <Card
-          img={purpleCalculator}
-          title="Purple Calculator"
-          description="Uma calculadora completa e modular"
-          project_link="https://purple-calculator-tnl1-2lbbfa9a6.vercel.app"
-        />
+
+        <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {personalProjects.map((project, index) => (
+            <Reveal key={project.title} delay={(index % 3) * 90} className="h-full">
+              <Card {...project} index={index} />
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mt-10 flex justify-center">
+          <a
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-sm text-muted transition-colors duration-300 hover:text-fg"
+          >
+            <span className="border-b border-line-strong pb-0.5 transition-colors duration-300 group-hover:border-fg">
+              Mais projetos no GitHub
+            </span>
+            <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </Reveal>
       </div>
-    </div>
+    </section>
   );
 };
 
