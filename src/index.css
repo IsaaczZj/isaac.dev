@@ -168,3 +168,13 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Traço do "M" do logo sendo redesenhado no hover */
+@keyframes logo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

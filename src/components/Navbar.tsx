@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { profile } from "../data/portfolio";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "./Icons";
+import Logo from "./Logo";
 
 const navItems = [
   { id: "sobre", label: "Sobre" },
@@ -129,9 +130,7 @@ const Navbar = () => {
             className="group flex items-center gap-2.5"
             aria-label="Ir para o início"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-elevated font-mono text-[11px] font-medium text-fg transition-colors duration-300 group-hover:border-accent/60 group-hover:text-accent">
-              IM
-            </span>
+            <Logo className="h-9 w-9" />
             <span className="text-sm font-medium tracking-tight text-fg">
               {profile.name}
             </span>

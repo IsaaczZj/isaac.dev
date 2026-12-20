@@ -50,8 +50,7 @@ const Contacts = () => {
 
         <Reveal delay={160}>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted">
-            Aberto a conversar sobre projetos, oportunidades ou tecnologia. A forma mais
-            rápida de me encontrar é por e-mail.
+            Aberto a conversar sobre projetos, oportunidades ou tecnologia.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
